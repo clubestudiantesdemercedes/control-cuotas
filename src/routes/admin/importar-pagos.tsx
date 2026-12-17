@@ -3,7 +3,7 @@ import { useState } from 'react'
 import {
   previewImportPagos,
   previewImportGoogleSheets,
-  confirmarImportPagos,
+  confirmarImportPagos,\n  borrarTodosLosPagosImportados,
 } from '../../server/pagos-import.functions'
 
 export const Route = createFileRoute('/admin/importar-pagos')({
@@ -72,6 +72,31 @@ function ImportarPagosPage() {
     } catch (err) {
       console.error(err)
       setError('No se pudo consultar Google Sheets')
+    } finally {
+      setLoading(false)
+    }
+  }
+
+  const handleBorrarPagos = async () => {
+    const confirmado = window.confirm(
+      '¿Borrar todos los pagos importados? Esta acción no se puede deshacer. No se modificarán socios, cuotas ni otros pagos del sistema.',
+    )
+    if (!confirmado) return
+
+    setLoading(true)
+    setError('')
+    setOkMsg('')
+    setPreview(null)
+    try {
+      const res = await borrarTodosLosPagosImportados({ data: {} })
+      if (!res.ok) {
+        setError(res.error)
+      } else {
+        setOkMsg(`Se eliminaron ${res.eliminados} pagos importados. Ya podés volver a cargar la planilla corregida.`)
+      }
+    } catch (err) {
+      console.error(err)
+      setError('No se pudieron borrar los pagos importados')
     } finally {
       setLoading(false)
     }

@@ -2,7 +2,7 @@
 
 Sistema de control de cuotas sociales y deportivas del club.
 
-## Stack (mismo enfoque que el natatorio)
+## Stack
 
 - **Netlify Database** (Postgres administrado)
 - **Drizzle ORM**
@@ -30,6 +30,19 @@ club-cuotas-netlify/
 └── package.json
 ```
 
+## Piloto de consulta de pagos importados
+
+El piloto permite importar y consultar pagos históricos cargados desde Google Sheets, identificándolos por DNI. Este circuito es independiente de la cobranza habitual.
+
+- Los pagos importados se almacenan en la tabla `pagos_importados`.
+- La pantalla de administración está en `/admin/importar-pagos`.
+- La actualización desde Google Sheets y la confirmación de importación son acciones separadas.
+- La función **Reiniciar pagos importados** permite vaciar únicamente los registros de `pagos_importados`. Requiere permisos de administrador y confirmación explícita.
+- El reinicio no elimina el historial de lotes de importación ni modifica socios, cuotas o pagos del circuito habitual.
+- Si se corrigen datos en la planilla de origen, se puede reiniciar el conjunto importado y volver a cargarlo para evitar conservar registros anteriores incorrectos.
+
+**Alcance del piloto:** estos registros sirven para consulta. No generan cuotas, deuda, vencimientos ni imputaciones, y no modifican saldos de caja o bancos ni el circuito habitual de cobranzas.
+
 ## Desarrollo local
 
 ```bash
@@ -54,9 +67,12 @@ Netlify aplica automáticamente las migraciones de `netlify/database/migrations/
 
 ## Próximos pasos
 
-1. Definir schema ✅
-2. Configurar autenticación por cookie
-3. Consulta pública por DNI / N° socio / grupo familiar
-4. Panel de administración
-5. Generación masiva de cuotas
-6. Carga masiva de pagos (Excel)
+1. Completar y validar el flujo de consulta de pagos importados.
+2. Ejecutar build y pruebas automatizadas del reinicio de pagos importados.
+3. Configurar y validar la consulta pública por DNI / N° socio / grupo familiar.
+4. Continuar con el panel de administración y los módulos de gestión de cuotas.
+5. Evaluar la generación masiva de cuotas y futuras cargas de pagos, manteniendo separados los circuitos de consulta histórica y cobranza habitual.
+
+## Estado de validación
+
+La implementación del reinicio de pagos importados está incorporada en la rama de trabajo. La compilación y la prueba funcional contra una base de datos real siguen pendientes; no se considera lista para desplegar hasta completar esos controles.

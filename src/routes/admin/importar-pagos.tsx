@@ -190,6 +190,24 @@ function ImportarPagosPage() {
         {loading && <p className="text-sm text-gray-500 mt-2">Procesando…</p>}
       </div>
 
+      <div className="bg-white border border-red-200 rounded-xl p-4 shadow-sm space-y-2">
+        <div>
+          <h3 className="font-semibold text-red-800">Reiniciar pagos importados</h3>
+          <p className="text-sm text-gray-600">
+            Borra todos los pagos guardados por este importador para poder cargarlos nuevamente desde la planilla corregida.
+            No afecta socios, cuotas ni pagos del circuito habitual.
+          </p>
+        </div>
+        <button
+          type="button"
+          onClick={handleBorrarPagos}
+          disabled={loading}
+          className="bg-red-700 hover:bg-red-800 disabled:bg-red-300 text-white text-sm px-4 py-2 rounded-lg"
+        >
+          Borrar todos los pagos importados
+        </button>
+      </div>
+
       {preview && (
         <div className="bg-white border rounded-xl p-4 shadow-sm space-y-3">
           <h3 className="font-semibold text-gray-800">Vista previa — {preview.fileName}</h3>

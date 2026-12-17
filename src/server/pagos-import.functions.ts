@@ -3,7 +3,7 @@ import { eq, inArray } from 'drizzle-orm'
 import * as XLSX from 'xlsx'
 import { db } from '../../db'
 import { people, pagosImportados, importBatches } from '../../db/schema'
-import { requireUser } from './auth.server'
+import { requireAdmin, requireUser } from './auth.server'
 
 export type FilaPagoPreview = {
   filaOrigen: number
@@ -539,3 +539,25 @@ export const confirmarImportPagos = createServerFn({ method: 'POST' })
     }
   })
   
+
+/**
+ * Elimina únicamente los pagos del piloto importados desde planilla.
+ * No modifica personas, cuotas, pagos del circuito habitual ni otros datos.
+ * La operación queda restringida al administrador.
+ */
+export const borrarTodosLosPagosImportados = createServerFn({ method: 'POST' })
+  .inputValidator((data: Record<string, never>) => data)
+  .handler(async () => {
+    await requireAdmin()
+
+    try {
+      const eliminados = await db
+        .delete(pagosImportados)
+        .returning({ id: pagosImportados.id })
+
+      return { ok: true as const, eliminados: eliminados.length }
+    } catch (err) {
+      console.error('Error al borrar pagos importados:', err)
+      return { ok: false as const, error: 'No se pudieron borrar los pagos importados' }
+    }
+  })

@@ -3,7 +3,8 @@ import { useState } from 'react'
 import {
   previewImportPagos,
   previewImportGoogleSheets,
-  confirmarImportPagos,\n  borrarTodosLosPagosImportados,
+  confirmarImportPagos,
+  borrarTodosLosPagosImportados,
 } from '../../server/pagos-import.functions'
 
 export const Route = createFileRoute('/admin/importar-pagos')({

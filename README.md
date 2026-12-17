@@ -25,6 +25,7 @@ club-cuotas-netlify/
 │   ├── server/            # Lógica de backend (server functions)
 │   ├── components/
 │   └── routes/            # Páginas
+├── .github/workflows/     # Validaciones automáticas de CI
 ├── drizzle.config.ts
 ├── netlify.toml
 └── package.json
@@ -42,6 +43,10 @@ El piloto permite importar y consultar pagos históricos cargados desde Google S
 - Si se corrigen datos en la planilla de origen, se puede reiniciar el conjunto importado y volver a cargarlo para evitar conservar registros anteriores incorrectos.
 
 **Alcance del piloto:** estos registros sirven para consulta. No generan cuotas, deuda, vencimientos ni imputaciones, y no modifican saldos de caja o bancos ni el circuito habitual de cobranzas.
+
+## Validaciones automáticas
+
+El workflow `.github/workflows/build.yml` ejecuta `npm ci` y `npm run build` al hacer push a `piloto-consulta-pagos` y en los pull requests dirigidos a esa rama. El resultado debe revisarse en la pestaña **Actions** de GitHub.
 
 ## Desarrollo local
 
@@ -67,12 +72,12 @@ Netlify aplica automáticamente las migraciones de `netlify/database/migrations/
 
 ## Próximos pasos
 
-1. Completar y validar el flujo de consulta de pagos importados.
-2. Ejecutar build y pruebas automatizadas del reinicio de pagos importados.
-3. Configurar y validar la consulta pública por DNI / N° socio / grupo familiar.
-4. Continuar con el panel de administración y los módulos de gestión de cuotas.
-5. Evaluar la generación masiva de cuotas y futuras cargas de pagos, manteniendo separados los circuitos de consulta histórica y cobranza habitual.
+1. Esperar y revisar el resultado del workflow de compilación.
+2. Ejecutar pruebas funcionales del reinicio: permisos, confirmación, alcance del borrado e integridad de datos.
+3. Verificar la reimportación de la planilla corregida.
+4. Configurar y validar la consulta pública por DNI / N° socio / grupo familiar.
+5. Continuar con el panel de administración y los módulos de gestión de cuotas.
 
 ## Estado de validación
 
-La implementación del reinicio de pagos importados está incorporada en la rama de trabajo. La compilación y la prueba funcional contra una base de datos real siguen pendientes; no se considera lista para desplegar hasta completar esos controles.
+La implementación del reinicio de pagos importados está incorporada en la rama de trabajo. Se agregó una validación automática de compilación, pero su resultado todavía debe revisarse. La prueba funcional contra una base de datos real sigue pendiente; no se considera lista para desplegar hasta completar esos controles.
